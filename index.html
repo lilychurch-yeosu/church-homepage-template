@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 아래 두 줄은 교회 이름으로 바꿔 주세요 (검색에 나오는 제목과 설명) -->
+<title>샘플교회 홈페이지</title>
+<meta name="description" content="샘플교회 예배 안내, 설교, 교회 소식">
+<!-- 네이버 서치어드바이저 소유확인 태그는 이 줄 아래에 붙여 넣습니다 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+/* ===== 디자인 (고치지 않아도 됩니다. 색은 config.js의 color로 바뀝니다) ===== */
+:root{color-scheme:light;--bg:#fff;--ink:#222;--soft:#f6f2ee;--line:#e4dcd4;--br:#8b6347;--br2:color-mix(in srgb,var(--br) 78%,#000);--dark:color-mix(in srgb,var(--br) 45%,#111);--tint:color-mix(in srgb,var(--br) 12%,#fff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:84px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;padding:10px 0}
+.logo .mk{height:48px;width:auto}
+.logo .tx small{display:block;font-size:12px;font-weight:600;color:#5b6563;letter-spacing:.12em;line-height:1.2}
+.logo .tx b{display:block;font-size:28px;line-height:1.15;font-weight:900;color:var(--dark);letter-spacing:-.01em}
+.logo .tx img{display:block;height:30px;width:auto;margin:2px 0}
+.logo .tx em{display:block;font-style:normal;font-size:10px;letter-spacing:.42em;color:#8a8f8e;line-height:1.3}
+nav#nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-left:auto;font-weight:500;font-size:17px}
+nav#nav a{padding:10px 0;border-bottom:3px solid transparent}
+nav#nav a:hover,nav#nav a.on{border-color:var(--br);color:var(--br2)}
+nav#nav .ext{color:#777;font-weight:400}
+section{padding:48px 0}
+.band{background:var(--soft)}
+h2{font-size:30px;margin:0 0 20px;font-weight:700}
+h2 small{display:block;font-size:15px;color:var(--br2);font-weight:500;letter-spacing:.06em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+table{width:100%;border-collapse:collapse;background:var(--bg)}
+th{background:var(--br);color:#fff;font-weight:500;padding:12px}
+td{border-bottom:1px solid var(--line);padding:14px 12px;text-align:center}
+td:first-child{font-weight:700}
+.list a,.list div.it{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.list a:hover{color:var(--br2)}
+.list time{color:#888;flex:none;font-size:16px}
+.big{font-size:24px;font-weight:700;color:var(--br2)}
+.btn{display:inline-block;background:var(--br);color:#fff;border-radius:8px;padding:12px 22px;font-weight:500;margin-top:12px}
+.page{display:none}.page.on{display:block}
+/* 첫 화면 */
+.one{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;min-height:max(560px,calc(100vh - 160px));background:var(--dark)}
+.one .sl{position:absolute;inset:0}
+.one .sl i{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity 1.8s ease}
+.one .sl i.on{opacity:1}
+.one::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(20,14,10,.45),rgba(20,14,10,.18) 70%)}
+.one .in{position:relative;z-index:2;color:#fff;width:100%;max-width:1200px;padding:40px 20px 56px;display:flex;flex-direction:column;align-items:center}
+.glass{background:rgba(30,22,16,.3);border:1px solid rgba(255,255,255,.55);border-radius:18px;overflow:hidden;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);min-width:min(460px,92vw);text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.glass .k{margin:0;padding:26px 32px 0;font-size:17px;letter-spacing:.06em}
+.glass h1{margin:6px 0 4px;padding:0 32px;font-size:clamp(32px,5.4vw,56px);font-weight:900;line-height:1.2}
+.glass .v{margin:0 0 20px;padding:0 32px;font-size:18px}
+.glass .d{margin:0;background:color-mix(in srgb,var(--br) 88%,#000);padding:11px 24px;font-size:16px;text-shadow:none}
+.btns{margin:30px 0 0}
+.btns a{display:inline-block;border:2px solid #fff;color:#fff;border-radius:10px;min-width:150px;padding:12px 20px;font-size:18px;font-weight:700;margin:0 6px 10px;background:rgba(0,0,0,.08)}
+.btns a:hover{background:#fff;color:#222}
+.dots{position:absolute;right:22px;bottom:18px;z-index:2;display:flex;gap:8px}
+.dots b{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+.dots b.on{background:#fff}
+/* 공지 한 줄 */
+.nbar{background:var(--soft);border-bottom:1px solid var(--line)}
+.nbar .wrap{display:flex;gap:16px;align-items:center;padding:12px 20px;font-size:17px}
+.nbar b{color:var(--br2);flex:none}.nbar a.t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.nbar .more{flex:none;color:#888;font-size:15px}
+/* 예배시간 띠 */
+.wstrip{background:var(--br2);color:#fff}
+.wstrip .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;padding:14px 20px;font-size:18px}
+.wstrip span{padding:2px 18px;border-left:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.wstrip span:first-child{border-left:0;font-weight:700}
+.wstrip b{font-weight:800;margin-left:6px}
+/* 큰 버튼 */
+.bigbtn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:28px auto 0}
+.bigbtn a{display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:14px;padding:26px 28px;font-size:24px;font-weight:700;line-height:1.3;background:var(--tint);color:#2a211b}
+.bigbtn small{display:block;font-size:16px;font-weight:400;color:#6b5a4e}
+.bigbtn .ic{flex:none;width:64px;height:44px;border-radius:12px;background:var(--br);display:grid;place-items:center;color:#fff;font-style:normal;font-size:28px;font-weight:700}
+.bigbtn .yt .ic{background:#e62117}
+.bigbtn .yt .ic::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:16px auto 0}
+.quick a{text-align:center;font-size:19px;font-weight:700;padding:16px 8px}
+.quick svg{display:block;margin:0 auto 10px;width:64px;height:64px;padding:15px;border-radius:50%;background:var(--tint);stroke:var(--br2);fill:none;stroke-width:1.7}
+.quick a:hover{color:var(--br2)}
+.motto{text-align:center;padding:64px 20px 40px}
+.motto h2{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:0 0 14px;font-weight:500}
+.motto p{max-width:720px;margin:0 auto;color:#555}
+.staffbtn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.staffbtn a{display:block;background:var(--br);color:#fff;border-radius:12px;padding:22px 24px;font-size:24px;font-weight:700}
+.staffbtn small{display:block;font-size:16px;font-weight:400;opacity:.9}
+/* 하위 페이지 */
+.subban{height:240px;position:relative;overflow:hidden;background:var(--dark) center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.subban::after{content:'';position:absolute;inset:0;background:rgba(25,18,12,.45)}
+.subban>div{position:relative;z-index:1}
+.subban .e{font-size:28px;font-weight:700;letter-spacing:.08em;margin:0 0 4px}
+.subban .k{font-size:22px;margin:0}
+.sub{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding:48px 20px}
+.side h3{background:var(--br);color:#fff;text-align:center;margin:0;padding:18px;font-weight:500}
+.side a{display:block;padding:12px 10px;border-bottom:1px solid var(--line)}
+.side a.on{color:var(--br2);font-weight:700}
+.crumb{font-size:14px;color:#888}
+.title{font-size:32px;font-weight:700;margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.gwrap{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:40px;align-items:start}
+.gwrap.nophoto{grid-template-columns:1fr}
+.gph{width:100%;height:auto;border-radius:16px}
+.greet .lead{font-size:25px;font-weight:500;margin:0 0 24px;line-height:1.45;color:var(--dark)}
+.greet p{margin:0 0 12px}
+.tl ul{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+.tl li{display:flex;gap:16px;padding:8px 0;font-size:17px}.tl time{flex:none;width:96px;color:var(--br2);font-weight:700}
+.staffc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.staffc div{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}.staffc b{display:block;color:var(--br2);font-size:15px}.staffc span{font-size:19px;font-weight:700}
+.map{background:var(--soft);border:1px solid var(--line);border-radius:12px;text-align:center;padding:48px 20px}
+.ytbox{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin-bottom:12px}.ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.colm details{border-bottom:1px solid var(--line)}.colm summary{display:flex;justify-content:space-between;gap:12px;padding:16px 4px;cursor:pointer;font-size:18px;font-weight:600;list-style:none}.colm summary::-webkit-details-marker{display:none}.colm summary time{color:#888;font-weight:400;font-size:15px;flex:none}.colm details p{margin:0 4px 16px;font-size:17px;line-height:1.85}
+.schph{width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+.nt{color:#888;font-size:15px}
+footer{background:var(--dark);color:#eee5dc;padding:36px 0;font-size:16px}
+footer b{display:block;color:#fff;margin-bottom:6px}
+/* 휴대폰 아래 고정 바 */
+.mbar{display:none}
+/* 팝업 */
+.pop{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.pop.show{display:flex}
+.pop .box{background:#fff;border-radius:16px;max-width:460px;width:100%;overflow:hidden}
+.pop .vid{position:relative;padding-top:56.25%;background:#000}.pop .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pop .tx{padding:18px 20px 8px}.pop h3{margin:0 0 6px;font-size:22px;color:var(--dark)}.pop p{margin:0;font-size:17px}
+.pop .bt{display:flex;border-top:1px solid #eee;margin-top:14px}.pop .bt button{flex:1;padding:15px 8px;font-size:16px;border:0;background:#fff;cursor:pointer;font-family:inherit}
+.pop .bt button+button{border-left:1px solid #eee;font-weight:700;color:var(--dark)}
+@media(max-width:760px){
+ header{position:static}header .wrap{gap:6px 16px;min-height:0;padding-bottom:6px}
+ nav#nav{margin-left:0;font-size:16px;gap:0 16px}
+ .one{min-height:auto}.one .in{padding:34px 14px 40px}.glass{min-width:0;width:100%}.glass .k,.glass h1,.glass .v{padding-left:18px;padding-right:18px}
+ .quick{grid-template-columns:repeat(2,1fr)}
+ .sub{grid-template-columns:1fr;gap:16px}.side h3{display:none}
+ #sideL{display:flex;overflow-x:auto;gap:6px}.side a{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:15px}.side a.on{background:var(--br);color:#fff}
+ .subban{height:140px}.subban .e{font-size:20px}.subban .k{font-size:16px}
+ .gwrap{grid-template-columns:1fr}.gph{max-width:260px;display:block;margin:0 auto}
+ .wstrip .wrap{font-size:16px}.wstrip span{padding:2px 10px}
+ .mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--br2);box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+ .mbar a{color:#fff;text-align:center;padding:10px 2px 12px;font-size:15px;font-weight:500}
+ .mbar svg{display:block;margin:0 auto 3px;width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8}
+ body{padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){.one .sl i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#home" id="logo"></a><nav id="nav"></nav></div></header>
+<main>
+<div class="page" id="p-home">
+ <div class="one" id="hero"><div class="sl" id="slides"></div><div class="dots" id="dots"></div>
+  <div class="in"><div class="glass"><p class="k" id="hL"></p><h1 id="hT"></h1><p class="v" id="hS"></p><p class="d" id="hD"></p></div>
+   <p class="btns"><a id="hB1" href="#sunday">설교 보기</a><a href="#greeting">처음 오셨나요?</a></p></div></div>
+ <div class="nbar" id="nbar"></div>
+ <div class="wstrip"><div class="wrap" id="wstrip"></div></div>
+ <div class="wrap"><div class="bigbtn" id="bigbtn"></div><div class="quick" id="quick"></div></div>
+ <div class="motto"><h2 id="slogan"></h2><p id="sloganV"></p></div>
+ <section class="band"><div class="wrap cols">
+  <div><h2><small>WORSHIP SERVICE</small>예배 안내</h2><div id="wtable"></div></div>
+  <div><h2><small>NOTICE</small>공지사항</h2><div class="list" id="nlist"></div></div>
+ </div></section>
+ <section><div class="wrap cols">
+  <div><h2><small>SERMON</small>최근 설교</h2><div id="latest"></div></div>
+  <div><h2><small>CONTACT</small>찾아오시는 길</h2><p class="big" id="addr"></p><p id="addr2"></p><a class="btn" href="#directions">자세히 보기</a></div>
+ </div></section>
+ <section class="band" id="leaders"><div class="wrap"><h2><small>FOR LEADERS</small>직분자 바로가기</h2><div class="staffbtn" id="staffbtn"></div></div></section>
+</div>
+<div class="page" id="p-sub"><div class="subban" id="subban"><div><p class="e" id="banE"></p><p class="k" id="banK"></p></div></div>
+ <div class="wrap sub"><aside class="side"><h3 id="sideT"></h3><div id="sideL"></div></aside>
+ <article><div class="crumb" id="crumb"></div><div class="title" id="subT"></div><div id="subB"></div></article></div></div>
+</main>
+<nav class="mbar" id="mbar"></nav>
+<footer><div class="wrap" id="foot"></div></footer>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT"><div class="box"><div class="vid" id="popV"></div><div class="tx"><h3 id="popT"></h3><p id="popX"></p></div><div class="bt"><button id="popD">오늘 하루 보지 않기</button><button id="popC">닫기</button></div></div></div>
+
+<script>
+/* ===== 화면을 그리는 부분 (고치지 않아도 됩니다) ===== */
+(function(){
+var C=window.CHURCH||{};
+var $=function(id){return document.getElementById(id)};
+var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var arr=function(a){return Array.isArray(a)?a:[]};
+var ic={
+ church:'<path d="M12 2v4M10 4h4M5 21V11l7-5 7 5v10M9 21v-5h6v5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ play:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+ pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'
+};
+var svg=function(k){return '<svg viewBox="0 0 24 24">'+ic[k]+'</svg>'};
+function ytId(u){u=u||'';var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:'')}
+if(C.color)document.documentElement.style.setProperty('--br',C.color);
+
+/* 로고 */
+$('logo').innerHTML=(C.logoMark?'<img class="mk" src="'+esc(C.logoMark)+'" alt="">':'')+'<span class="tx">'+(C.denomination?'<small>'+esc(C.denomination)+'</small>':'')+
+ (C.logoName?'<img src="'+esc(C.logoName)+'" alt="'+esc(C.name)+'">':'<b>'+esc(C.name)+'</b>')+(C.nameEn?'<em>'+esc(C.nameEn)+'</em>':'')+'</span>';
+
+/* 메뉴 */
+var menu=[
+ {id:'about',t:'교회안내',subs:[['greeting','인사말'],['history','교회연혁'],['staff','섬기는 분들'],['worship','예배안내'],['directions','오시는길']]},
+ {id:'word',t:'말씀',subs:[['sunday','주일설교']]},
+ {id:'school',t:'교회학교',subs:[['schoolinfo','교회학교 안내']]},
+ {id:'news',t:'교회소식',subs:[['notice','공지사항']]}
+];
+if(!arr(C.history).length)menu[0].subs=menu[0].subs.filter(function(s){return s[0]!=='history'});
+if(!arr(C.staff).length)menu[0].subs=menu[0].subs.filter(function(s){return s[0]!=='staff'});
+if(!C.school)menu=menu.filter(function(m){return m.id!=='school'});
+$('nav').innerHTML=menu.map(function(m){return '<a href="#'+m.subs[0][0]+'" data-m="'+m.id+'">'+m.t+'</a>'}).join('')+
+ arr(C.links).map(function(l){return '<a class="ext" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join('');
+
+/* 첫 화면 */
+var ph=arr(C.heroPhotos);
+$('slides').innerHTML=ph.map(function(p,i){return '<i class="'+(i?'':'on')+'" style="background-image:url(\''+esc(p)+'\')"></i>'}).join('');
+$('dots').innerHTML=ph.length>1?ph.map(function(p,i){return '<b class="'+(i?'':'on')+'"></b>'}).join(''):'';
+$('hL').textContent=C.heroLabel||'';$('hT').textContent=C.heroTitle||C.name||'';$('hS').textContent=C.heroSub||'';
+if(C.heroDate)$('hD').textContent=(C.nameEn||C.name||'')+'  ·  '+C.heroDate;else $('hD').remove();
+var latest=C.youtubeLatest||C.youtubeChannel||'';
+if(latest){$('hB1').href=latest;$('hB1').target='_blank';$('hB1').rel='noopener'}
+
+/* 공지 한 줄 */
+var nt=arr(C.notices);
+if(nt.length)$('nbar').innerHTML='<div class="wrap"><b>공지</b><a class="t" href="#notice">'+esc(nt[0][1])+'</a><a class="more" href="#notice">전체보기</a></div>';else $('nbar').remove();
+
+/* 예배시간 */
+var w=arr(C.worship);
+$('wstrip').innerHTML='<span>예배시간</span>'+w.slice(0,4).map(function(x){return '<span>'+esc(x[0])+'<b>'+esc(String(x[1]).replace(/^(주일|수요일|금요일|토요일)\s*/,''))+'</b></span>'}).join('');
+var wt='<table><thead><tr><th>구분</th><th>시간</th><th>장소</th></tr></thead><tbody>'+w.map(function(x){return '<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2]||'')+'</td></tr>'}).join('')+'</tbody></table>';
+$('wtable').innerHTML=wt;
+
+/* 큰 버튼과 빠른 메뉴 */
+$('bigbtn').innerHTML='<a class="yt" href="'+esc(C.youtubeChannel||'#sunday')+'"'+(C.youtubeChannel?' target="_blank" rel="noopener"':'')+'><span>주일설교 다시보기<small>'+esc(C.name)+' 유튜브</small></span><i class="ic"></i></a>'+
+ '<a href="#greeting"><span>처음 오셨나요?<small>'+esc(C.name)+'를 소개합니다</small></span><i class="ic">→</i></a>'+
+ '<a href="#directions"><span>찾아오시는 길<small>'+esc(C.address||'')+'</small></span><i class="ic">→</i></a>';
+var quick=[['예배시간','clock','#worship'],['주일설교','play','#sunday'],['공지사항','bell','#notice'],['오시는길','pin','#directions']];
+$('quick').innerHTML=quick.map(function(q){return '<a href="'+q[2]+'">'+svg(q[1])+'<span>'+q[0]+'</span></a>'}).join('');
+$('mbar').innerHTML=quick.map(function(q){return '<a href="'+q[2]+'">'+svg(q[1])+q[0]+'</a>'}).join('');
+
+$('slogan').textContent=C.slogan||'';$('sloganV').textContent=C.sloganVerse||'';
+var nl=nt.slice(0,5).map(function(n){return '<a href="#notice"><span>'+esc(n[1])+'</span><time>'+esc(n[0])+'</time></a>'}).join('')||'<p class="nt">아직 공지가 없습니다.</p>';
+$('nlist').innerHTML=nl;
+var vid=ytId(C.youtubeLatest);
+$('latest').innerHTML=vid?'<div class="ytbox"><iframe src="https://www.youtube.com/embed/'+vid+'" title="최근 설교" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>':'<div class="map"><p class="big">유튜브 설교</p><p class="nt">config.js의 youtubeLatest에 영상 주소를 넣으면 여기에 나옵니다.</p></div>';
+$('addr').textContent=C.address||'';$('addr2').innerHTML=esc(C.addressDetail||'')+(C.phone?'<br>전화 '+esc(C.phone):'');
+var lb=arr(C.leaderButtons);
+if(lb.length)$('staffbtn').innerHTML=lb.map(function(b){return '<a href="'+esc(b[2])+'" target="_blank" rel="noopener">'+esc(b[0])+'<small>'+esc(b[1])+'</small></a>'}).join('');else $('leaders').remove();
+$('foot').innerHTML='<b>'+esc(C.name)+(C.nameEn?' '+esc(C.nameEn):'')+'</b>'+esc(C.address||'')+' '+esc(C.addressDetail||'')+(C.phone?' · TEL '+esc(C.phone):'')+'<br>copyright © '+esc(C.name)+' All rights reserved.';
+document.title=document.title.indexOf('샘플교회')>-1&&C.name?C.name+' 홈페이지':document.title;
+
+/* 하위 페이지 내용 */
+var map=C.mapLink||('https://map.naver.com/p/search/'+encodeURIComponent(C.address||C.name||''));
+var chId=(C.youtubeChannelId||'').trim();
+var body={
+ greeting:'<div class="gwrap'+(C.pastorPhoto?'':' nophoto')+'">'+(C.pastorPhoto?'<img class="gph" src="'+esc(C.pastorPhoto)+'" alt="'+esc(C.pastorName)+' 목사">':'')+'<div class="greet"><p class="lead">'+esc(C.greetingLead)+'</p>'+arr(C.greeting).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'<p style="margin-top:20px;font-weight:700">담임목사 '+esc(C.pastorName)+'</p></div></div>',
+ history:'<div class="tl"><ul>'+arr(C.history).map(function(h){return '<li><time>'+esc(h[0])+'</time><span>'+esc(h[1])+'</span></li>'}).join('')+'</ul></div>',
+ staff:'<div class="staffc">'+arr(C.staff).map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join('')+'</div>',
+ worship:wt,
+ directions:'<div class="map"><p class="big">'+esc(C.address)+'</p><p>'+esc(C.addressDetail)+(C.phone?' · 전화 '+esc(C.phone):'')+'</p><a class="btn" href="'+esc(map)+'" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>',
+ sunday:(chId?'<div class="ytbox"><iframe src="https://www.youtube.com/embed/videoseries?list=UU'+esc(chId.replace(/^UC/,''))+'" title="최신 설교" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="nt">유튜브에 새 영상을 올리면 위 화면에 저절로 나옵니다.</p>':(vid?'<div class="ytbox"><iframe src="https://www.youtube.com/embed/'+vid+'" title="최근 설교" allowfullscreen loading="lazy"></iframe></div>':''))+
+  (C.youtubeChannel?'<a class="btn" href="'+esc(C.youtubeChannel)+'" target="_blank" rel="noopener">유튜브 채널에서 모든 설교 보기</a>':''),
+ schoolinfo:C.school?((C.school.photo?'<img class="schph" src="'+esc(C.school.photo)+'" alt="교회학교">':'')+'<p>'+esc(C.school.intro)+'</p><table><thead><tr><th>부서</th><th>시간</th><th>장소</th></tr></thead><tbody>'+arr(C.school.classes).map(function(x){return '<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2]||'')+'</td></tr>'}).join('')+'</tbody></table>'):'',
+ notice:nt.length?'<div class="colm">'+nt.map(function(n){return '<details><summary><span>'+esc(n[1])+'</span><time>'+esc(n[0])+'</time></summary><p>'+esc(n[2]||'').replace(/\n/g,'<br>')+'</p></details>'}).join('')+'</div>':'<p class="nt">아직 공지가 없습니다.</p>'
+};
+$('banE').textContent=C.nameEn||C.name||'';$('banK').textContent=C.slogan||'';
+if(ph[0])$('subban').style.backgroundImage="url('"+ph[0]+"')";
+
+function show(){
+ var h=location.hash.slice(1)||'home';
+ var m=menu.find(function(x){return x.subs.some(function(s){return s[0]===h})});
+ $('p-home').classList.toggle('on',!m);$('p-sub').classList.toggle('on',!!m);
+ document.querySelectorAll('#nav a[data-m]').forEach(function(a){a.classList.toggle('on',!!m&&a.dataset.m===m.id)});
+ if(!m){return}
+ var s=m.subs.find(function(x){return x[0]===h});
+ $('sideT').textContent=m.t;
+ $('sideL').innerHTML=m.subs.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===h?'on':'')+'">'+x[1]+'</a>'}).join('');
+ $('crumb').textContent='홈 > '+m.t+' > '+s[1];$('subT').textContent=s[1];$('subB').innerHTML=body[h]||'';
+ scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+
+/* 사진 6초마다 바뀌기 */
+(function(){var n=0,t;
+ function go(k){var sl=document.querySelectorAll('#slides i'),d=document.querySelectorAll('#dots b');if(sl.length<2)return;
+  sl[n].classList.remove('on');d[n]&&d[n].classList.remove('on');n=(k+sl.length)%sl.length;sl[n].classList.add('on');d[n]&&d[n].classList.add('on')}
+ function start(){clearInterval(t);t=setInterval(function(){go(n+1)},6000)}
+ $('dots').addEventListener('click',function(e){var b=e.target.closest('b');if(!b)return;go([].indexOf.call(b.parentNode.children,b));start()});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start();})();
+
+/* 팝업 */
+(function(P){
+ if(!P||!P.on||location.hash.length>1)return;
+ var key='popHide',today=new Date().toISOString().slice(0,10);
+ try{if(localStorage.getItem(key)===today)return}catch(e){}
+ var el=$('pop'),v=ytId(P.youtube);
+ $('popT').textContent=P.title||'';$('popX').textContent=P.text||'';
+ if(v)$('popV').innerHTML='<iframe src="https://www.youtube.com/embed/'+v+'" title="'+esc(P.title)+'" allowfullscreen></iframe>';else $('popV').remove();
+ function close(){el.classList.remove('show');var pv=$('popV');if(pv)pv.innerHTML=''}
+ $('popC').onclick=close;$('popD').onclick=function(){try{localStorage.setItem(key,today)}catch(e){}close()};
+ el.onclick=function(e){if(e.target===el)close()};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ el.classList.add('show');
+})(C.popup);
+})();
+</script>
+</body>
+</html>

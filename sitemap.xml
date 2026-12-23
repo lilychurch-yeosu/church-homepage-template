@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 도메인을 연결한 뒤 아래 주소를 우리 교회 주소로 바꾸세요 (예: https://ourchurch.or.kr/) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.or.kr/</loc></url>
+</urlset>
